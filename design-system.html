@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de diseño — Cruce Teques 2027</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<style>
+  body { background: var(--color-surface-alt); }
+  .guide-header {
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .guide-header .eyebrow { color: var(--color-yellow); }
+  .guide-header h1 { color: #fff; font-size: 1.6rem; }
+  code {
+    font-family: monospace;
+    background: var(--color-surface-alt);
+    padding: 0.1em 0.4em;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+</style>
+</head>
+<body>
+
+<div class="guide-header">
+  <span class="eyebrow">Guía viva — no es la página final</span>
+  <h1>Sistema de diseño: Cruce Teques 2027</h1>
+</div>
+
+<!-- COLOR -->
+<section class="section">
+  <h2 class="section-title">Color</h2>
+  <p>Paleta "Logo y trama" — acentos, tags, iconografía.</p>
+  <div class="swatch-grid">
+    <div class="swatch"><div class="swatch-color" style="background:var(--color-blue)"></div><div class="swatch-label"><b>Azul</b>#2DAFDC</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--color-green)"></div><div class="swatch-label"><b>Verde</b>#7BB872</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--color-yellow)"></div><div class="swatch-label"><b>Amarillo</b>#F1C96D</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--color-coral)"></div><div class="swatch-label"><b>Coral (CTA)</b>#E37F5B</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--color-pink)"></div><div class="swatch-label"><b>Rosa</b>#DC5F9E</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--color-purple)"></div><div class="swatch-label"><b>Morado</b>#9B6BA8</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--color-red)"></div><div class="swatch-label"><b>Rojo</b>#D85E69</div></div>
+  </div>
+
+  <p style="margin-top: var(--space-3)">Paleta "Fondo" — superficies grandes, banners, secciones de color.</p>
+  <div class="swatch-grid">
+    <div class="swatch"><div class="swatch-color" style="background:var(--color-blue-deep)"></div><div class="swatch-label"><b>Azul primario</b>#1197D3</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--color-green-deep)"></div><div class="swatch-label"><b>Verde</b>#56934C</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--color-yellow-deep)"></div><div class="swatch-label"><b>Amarillo</b>#EDB23A</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--color-orange-burnt)"></div><div class="swatch-label"><b>Naranja</b>#D65A34</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--color-magenta-deep)"></div><div class="swatch-label"><b>Magenta</b>#CE3689</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--color-purple-deep)"></div><div class="swatch-label"><b>Morado</b>#81358A</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--color-red-deep)"></div><div class="swatch-label"><b>Rojo</b>#C93245</div></div>
+  </div>
+</section>
+
+<!-- TIPOGRAFÍA -->
+<section class="section">
+  <h2 class="section-title">Tipografía</h2>
+  <p class="eyebrow">Títulos y subtítulos — Couture Bold</p>
+  <h1>Cruce Teques 2027</h1>
+  <h2>Nada con nosotros el 14 de agosto</h2>
+  <h3>Cinco distancias, una sola meta: tú</h3>
+
+  <p class="eyebrow" style="margin-top: var(--space-4)">Párrafos y texto largo — Alternate Gothic (peso normal)</p>
+  <p style="font-size: 1.1rem; max-width: 70ch;">
+    Cruce Teques es una prueba de natación en aguas abiertas en el Lago de Tequesquitengo, Morelos.
+    Reúne a nadadores de todas las edades y niveles: quienes se estrenan en el lago, quienes llevan
+    años regresando y quienes buscan su siguiente reto.
+  </p>
+
+  <p class="eyebrow" style="margin-top: var(--space-3)">Alternate Gothic — variantes de ancho</p>
+  <p style="font-stretch: condensed; font-size:1.2rem;">One (condensada) — para espacios angostos, nav, etiquetas</p>
+  <p style="font-stretch: normal; font-size:1.2rem;">TwoAg (normal) — texto de cuerpo por defecto</p>
+  <p style="font-stretch: expanded; font-weight:700; font-size:1.2rem;">Three (ancha / bold) — énfasis dentro de párrafos</p>
+</section>
+
+<!-- BOTONES Y BADGES -->
+<section class="section">
+  <h2 class="section-title">Botones y etiquetas</h2>
+  <div style="display:flex; gap: var(--space-2); flex-wrap: wrap; align-items:center; margin-bottom: var(--space-3);">
+    <a href="#" class="btn btn-cta">Inscríbete ahora</a>
+    <a href="#" class="btn btn-primary">Ver convocatoria</a>
+    <span style="background:var(--color-ink); padding: var(--space-2); border-radius: var(--radius-sm); display:inline-flex;">
+      <a href="#" class="btn btn-outline">Botón sobre fondo oscuro</a>
+    </span>
+  </div>
+  <div style="display:flex; gap: var(--space-1); flex-wrap: wrap;">
+    <span class="badge badge-coral">Inscripción abierta</span>
+    <span class="badge badge-green">Sin aletas</span>
+    <span class="badge badge-yellow">Con aletas</span>
+    <span class="badge">Categoría inclusión</span>
+  </div>
+</section>
+
+<!-- TARJETAS -->
+<section class="section">
+  <h2 class="section-title">Tarjetas de dato</h2>
+  <div class="swatch-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px,1fr));">
+    <div class="card">
+      <span class="stat">5</span>
+      <h3>Distancias para elegir</h3>
+      <p>400 m, 1K, 2K, 3.8K y 5K.</p>
+    </div>
+    <div class="card">
+      <span class="stat">9–99</span>
+      <h3>Años</h3>
+      <p>Categorías para todas las edades.</p>
+    </div>
+    <div class="card">
+      <span class="stat">+10</span>
+      <h3>Años de historia</h3>
+      <p>Nadando juntos desde 2014.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CUENTA REGRESIVA -->
+<section class="section">
+  <h2 class="section-title">Cuenta regresiva</h2>
+  <div class="countdown" style="max-width: 420px;">
+    <div class="unit"><span class="num">249</span><span class="label">Días</span></div>
+    <div class="unit"><span class="num">16</span><span class="label">Horas</span></div>
+    <div class="unit"><span class="num">02</span><span class="label">Min</span></div>
+    <div class="unit"><span class="num">56</span><span class="label">Seg</span></div>
+  </div>
+</section>
+
+<!-- NAVBAR -->
+<section class="section" style="padding:0;">
+  <h2 class="section-title" style="padding: var(--space-4) var(--space-4) 0;">Barra de navegación</h2>
+  <div class="navbar">
+    <span class="logotype">Cruce Teques</span>
+    <nav>
+      <a href="#">El evento</a>
+      <a href="#">Rutas</a>
+      <a href="#">Cuotas</a>
+      <a href="#">Kit</a>
+      <a href="#">Historia</a>
+      <a href="#">Preguntas</a>
+      <a href="#" class="btn btn-cta" style="font-size:0.85rem; padding:0.6em 1.4em;">Inscríbete</a>
+    </nav>
+  </div>
+</section>
+
+<!-- ONDAS -->
+<section class="section" style="padding:0;">
+  <h2 class="section-title" style="padding: var(--space-4) var(--space-4) 0;">Uso de las ondas</h2>
+
+  <div class="wave-surface wave-surface--blue wave-banner">
+    <span class="eyebrow" style="color:#fff; opacity:0.85;">Ejemplo: banner fuerte</span>
+    <h1 style="color:#fff;">Cruce Teques 2027</h1>
+    <p style="color:#fff; max-width:50ch;">Nada con nosotros el 14 de agosto en el Lago de Tequesquitengo, Morelos.</p>
+  </div>
+
+  <div class="wave-surface wave-surface--yellow wave-texture-light" style="padding: var(--space-4);">
+    <span class="eyebrow">Ejemplo: textura sutil sobre superficie clara</span>
+    <h3>Tu kit de nadador</h3>
+    <p>La onda queda casi blanca de fondo, solo como textura — no compite con el texto.</p>
+  </div>
+
+  <div style="display:flex; flex-wrap:wrap;">
+    <div class="wave-surface wave-surface--coral" style="flex:1; min-width:200px; height:140px;"></div>
+    <div class="wave-surface wave-surface--pink" style="flex:1; min-width:200px; height:140px;"></div>
+    <div class="wave-surface wave-surface--green" style="flex:1; min-width:200px; height:140px;"></div>
+    <div class="wave-surface wave-surface--purple" style="flex:1; min-width:200px; height:140px;"></div>
+  </div>
+</section>
+
+<!-- ACORDEÓN -->
+<section class="section">
+  <h2 class="section-title">Acordeón (convocatoria / FAQ)</h2>
+  <details class="accordion-item" open>
+    <summary>¿Cuándo y dónde es Cruce Teques 2027?</summary>
+    <div><p>El sábado 14 de agosto de 2027, desde las 8:00 h, en el Lago de Tequesquitengo, Morelos.</p></div>
+  </details>
+  <details class="accordion-item">
+    <summary>¿Dónde me inscribo?</summary>
+    <div><p>En línea en emociondeportiva.com y en Tiendas Martí.</p></div>
+  </details>
+</section>
+
+</body>
+</html>

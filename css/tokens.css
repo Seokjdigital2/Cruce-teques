@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Cruce Teques 2027 — Design tokens
+   Fuentes, colores y variables base compartidas por todas las páginas.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Couture";
+  src: url("../assets/fonts/COUTURE-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alternate Gothic";
+  src: url("../assets/fonts/OPTIAlternateOne.otf") format("opentype");
+  font-weight: 400;
+  font-stretch: condensed;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alternate Gothic";
+  src: url("../assets/fonts/OPTIAlternateGothic-TwoAg.otf") format("opentype");
+  font-weight: 400;
+  font-stretch: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alternate Gothic";
+  src: url("../assets/fonts/OPTIAlternateThree.otf") format("opentype");
+  font-weight: 700;
+  font-stretch: expanded;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Color: logo y trama (cálidos / acentos) ---- */
+  --color-blue: #2DAFDC;
+  --color-green: #7BB872;
+  --color-yellow: #F1C96D;
+  --color-tan: #D9A066;
+  --color-coral: #E37F5B;
+  --color-pink: #DC5F9E;
+  --color-purple: #9B6BA8;
+  --color-red: #D85E69;
+
+  /* ---- Color: fondo (saturados / superficies grandes) ---- */
+  --color-blue-deep: #1197D3;
+  --color-green-deep: #56934C;
+  --color-yellow-deep: #EDB23A;
+  --color-orange-deep: #CE6A20;
+  --color-orange-burnt: #D65A34;
+  --color-magenta-deep: #CE3689;
+  --color-purple-deep: #81358A;
+  --color-red-deep: #C93245;
+
+  /* ---- Roles semánticos ---- */
+  --color-primary: var(--color-blue-deep);
+  --color-primary-dark: #0B6E9E;
+  --color-cta: var(--color-coral);
+  --color-cta-hover: #CC6440;
+  --color-ink: #11263A;
+  --color-ink-soft: #3C5468;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F4F9FC;
+  --color-border: #D8E6EE;
+
+  /* ---- Tipografía ---- */
+  --font-display: "Couture", "Arial Black", sans-serif;
+  --font-body: "Alternate Gothic", "Arial Narrow", sans-serif;
+
+  /* ---- Espaciado base ---- */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+
+  /* ---- Radios y sombras ---- */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --shadow-card: 0 12px 32px rgba(17, 38, 58, 0.12);
+}
