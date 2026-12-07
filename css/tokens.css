@@ -12,28 +12,25 @@
 }
 
 @font-face {
-  font-family: "Alternate Gothic";
+  font-family: "Alternate Gothic Condensed";
   src: url("../assets/fonts/OPTIAlternateOne.otf") format("opentype");
   font-weight: 400;
-  font-stretch: condensed;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Alternate Gothic";
+  font-family: "Alternate Gothic Medium";
   src: url("../assets/fonts/OPTIAlternateGothic-TwoAg.otf") format("opentype");
   font-weight: 400;
-  font-stretch: normal;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Alternate Gothic";
+  font-family: "Alternate Gothic Wide";
   src: url("../assets/fonts/OPTIAlternateThree.otf") format("opentype");
-  font-weight: 700;
-  font-stretch: expanded;
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -72,7 +69,8 @@
 
   /* ---- Tipografía ---- */
   --font-display: "Couture", "Arial Black", sans-serif;
-  --font-body: "Alternate Gothic", "Arial Narrow", sans-serif;
+  --font-body: "Alternate Gothic Wide", "Arial", sans-serif;
+  --font-condensed: "Alternate Gothic Condensed", "Arial Narrow", sans-serif;
 
   /* ---- Espaciado base ---- */
   --space-1: 0.5rem;

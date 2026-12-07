@@ -3,32 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cruce Teques</title>
-<style>
-  body {
-    margin: 0;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #0f172a;
-    color: #f1f5f9;
-    font-family: system-ui, -apple-system, sans-serif;
-    text-align: center;
-  }
-  h1 {
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
-  }
-  p {
-    color: #94a3b8;
-  }
-</style>
+<title>Cruce Teques 2027 | Natación en aguas abiertas en Tequesquitengo</title>
+<meta name="description" content="Nada el 14 de agosto de 2027 en el Lago de Tequesquitengo, Morelos. 400 m, 1K, 2K, 3.8K y 5K. Conoce rutas, cuotas, kit e inscríbete.">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/hero.css">
 </head>
 <body>
-  <div>
-    <h1>Bienvenido a Cruce Teques</h1>
-    <p>Página en construcción.</p>
+
+<header class="hero">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide is-active wave-surface wave-surface--blue" style="background-size:900px auto;">
+      <span class="placeholder-tag">Foto pendiente 1/5 — salida</span>
+    </div>
+    <div class="hero-slide wave-surface wave-surface--coral" style="background-size:900px auto;">
+      <span class="placeholder-tag">Foto pendiente 2/5 — nadadores en el lago</span>
+    </div>
+    <div class="hero-slide wave-surface wave-surface--green" style="background-size:900px auto;">
+      <span class="placeholder-tag">Foto pendiente 3/5 — meta</span>
+    </div>
+    <div class="hero-slide wave-surface wave-surface--yellow" style="background-size:900px auto;">
+      <span class="placeholder-tag">Foto pendiente 4/5 — kit y medalla</span>
+    </div>
+    <div class="hero-slide wave-surface wave-surface--pink" style="background-size:900px auto;">
+      <span class="placeholder-tag">Foto pendiente 5/5 — comunidad</span>
+    </div>
   </div>
+
+  <div class="site-header">
+    <a href="#" class="logotype">Cruce Teques</a>
+    <nav>
+      <a href="#que-es">El evento</a>
+      <a href="#rutas">Rutas</a>
+      <a href="#cuotas">Cuotas</a>
+      <a href="#kit">Kit</a>
+      <a href="#historia">Historia</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#" class="btn btn-cta">Inscríbete</a>
+    </nav>
+  </div>
+
+  <div class="hero-content">
+    <span class="badge badge-coral">Inscripción abierta</span>
+
+    <div>
+      <p class="hero-date">📅 Sábado 14 de agosto de 2027 · 8:00 h</p>
+      <h1>Cruce Teques 2027</h1>
+      <p class="hero-location">📍 Lago de Tequesquitengo, Morelos</p>
+    </div>
+
+    <p style="max-width: 55ch; font-size: 1.1rem; color: rgba(255,255,255,0.92);">
+      Cinco distancias, una sola meta: tú. Elige entre 400 m, 1K, 2K, 3.8K y 5K,
+      con o sin aletas, y vive una jornada de aguas abiertas con ambiente de comunidad.
+    </p>
+
+    <div class="hero-facts">
+      <span>🌊 400 m · 1K · 2K · 3.8K · 5K</span>
+      <span>💰 Desde $1,099 (Etapa 1, hasta el 31 dic 2026)</span>
+    </div>
+
+    <div class="hero-cta-row">
+      <a href="#" class="btn btn-cta">Inscríbete ahora</a>
+      <a href="#convocatoria" class="btn btn-outline">Ver convocatoria y reglamento</a>
+    </div>
+
+    <div class="hero-bottom-row">
+      <div class="hero-countdown countdown" id="countdown">
+        <div class="unit"><span class="num" id="cd-days">--</span><span class="label">Días</span></div>
+        <div class="unit"><span class="num" id="cd-hours">--</span><span class="label">Horas</span></div>
+        <div class="unit"><span class="num" id="cd-min">--</span><span class="label">Min</span></div>
+        <div class="unit"><span class="num" id="cd-sec">--</span><span class="label">Seg</span></div>
+      </div>
+
+      <div class="hero-slider-controls">
+        <button class="hero-arrow" id="heroPrev" aria-label="Foto anterior">‹</button>
+        <div class="hero-dots" id="heroDots"></div>
+        <button class="hero-arrow" id="heroNext" aria-label="Foto siguiente">›</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  // ---- Slider del hero: cambia cada 2s, con zoom en cada foto ----
+  (function () {
+    const slides = Array.from(document.querySelectorAll('.hero-slide'));
+    const dotsWrap = document.getElementById('heroDots');
+    const INTERVAL_MS = 2000;
+    let current = 0;
+    let timer = null;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Ir a foto ' + (i + 1));
+      if (i === 0) dot.classList.add('is-active');
+      dot.addEventListener('click', () => goTo(i, true));
+      dotsWrap.appendChild(dot);
+    });
+    const dots = Array.from(dotsWrap.children);
+
+    function show(index) {
+      slides.forEach((s, i) => {
+        s.classList.toggle('is-active', i === index);
+        if (i === index) {
+          // reinicia la animación de zoom
+          s.style.animation = 'none';
+          void s.offsetWidth;
+          s.style.animation = '';
+        }
+      });
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === index));
+      current = index;
+    }
+
+    function next() { show((current + 1) % slides.length); }
+    function prev() { show((current - 1 + slides.length) % slides.length); }
+
+    function goTo(i, manual) {
+      show(i);
+      if (manual) restart();
+    }
+
+    function restart() {
+      clearInterval(timer);
+      timer = setInterval(next, INTERVAL_MS);
+    }
+
+    document.getElementById('heroNext').addEventListener('click', () => { next(); restart(); });
+    document.getElementById('heroPrev').addEventListener('click', () => { prev(); restart(); });
+
+    restart();
+  })();
+
+  // ---- Cuenta regresiva hasta 14 ago 2027, 08:00 h (hora de Ciudad de México) ----
+  (function () {
+    const target = new Date('2027-08-14T08:00:00-06:00').getTime();
+    const el = {
+      days: document.getElementById('cd-days'),
+      hours: document.getElementById('cd-hours'),
+      min: document.getElementById('cd-min'),
+      sec: document.getElementById('cd-sec'),
+    };
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const min = Math.floor((diff % 3600000) / 60000);
+      const sec = Math.floor((diff % 60000) / 1000);
+      el.days.textContent = days;
+      el.hours.textContent = String(hours).padStart(2, '0');
+      el.min.textContent = String(min).padStart(2, '0');
+      el.sec.textContent = String(sec).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+
 </body>
 </html>
