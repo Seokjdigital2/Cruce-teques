@@ -83,6 +83,12 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
 }
 .btn-cta:hover { background: var(--color-cta-hover); }
 
+/* Couture Bold (demo) no tiene tildes, ñ ni puntuación: usar esta clase
+   en cualquier título, botón o badge cuyo texto las necesite. */
+.font-safe {
+  font-family: var(--font-body) !important;
+}
+
 .btn-outline {
   background: transparent;
   border-color: #fff;
@@ -248,6 +254,17 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
 
 .section {
   padding: var(--space-5) var(--space-4);
+  position: relative;
 }
 .section + .section { border-top: 1px solid var(--color-border); }
 .section-title { margin-bottom: var(--space-3); }
+
+.split-2col {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .split-2col { grid-template-columns: 1fr; }
+}
