@@ -67,8 +67,11 @@
   --color-surface-alt: #F4F9FC;
   --color-border: #D8E6EE;
 
-  /* ---- Tipografía ---- */
-  --font-display: "Couture", "Arial Black", sans-serif;
+  /* ---- Tipografía ----
+     Solo Alternate Gothic (Opti) por ahora: Couture es una demo sin
+     tildes/ñ/puntuación, así que mezclarla con cualquier otro texto en
+     español se ve inconsistente. Se retoma cuando haya licencia completa. */
+  --font-display: "Alternate Gothic Wide", "Arial", sans-serif;
   --font-body: "Alternate Gothic Wide", "Arial", sans-serif;
   --font-condensed: "Alternate Gothic Condensed", "Arial Narrow", sans-serif;
 
