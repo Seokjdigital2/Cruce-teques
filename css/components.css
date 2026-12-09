@@ -359,38 +359,6 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
   gap: var(--space-1);
 }
 
-/* ---- ¿Qué es Cruce Teques? ---- */
-.que-es {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, var(--color-surface-alt) 0%, var(--color-surface) 100%);
-}
-.que-es-bg-wave {
-  position: absolute;
-  top: -25%;
-  right: -20%;
-  width: 70%;
-  height: 150%;
-  background-size: 300px auto;
-  opacity: 0.3;
-  transform: rotate(-8deg);
-  z-index: 0;
-  border-radius: 50%;
-  mask-image: radial-gradient(circle, #000 55%, transparent 80%);
-  -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 80%);
-}
-.que-es-head {
-  position: relative;
-  z-index: 1;
-  max-width: 68ch;
-  margin-bottom: var(--space-4);
-}
-.que-es-head .lead {
-  font-size: 1.3rem;
-  color: var(--color-ink);
-}
-.que-es-head p { font-size: 1.1rem; }
-
 .pull-quote {
   margin: var(--space-3) 0 0;
   padding: var(--space-2) 0 var(--space-2) var(--space-3);
@@ -524,14 +492,32 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
   flex-wrap: wrap;
   gap: var(--space-1);
 }
-.tab-panel .jump-link {
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+}
+@media (max-width: 640px) {
+  .fact-grid { grid-template-columns: 1fr; }
+}
+.fact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+}
+.fact-label {
   font-family: var(--font-condensed);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
   color: var(--color-primary-dark);
-  text-decoration: underline;
-  width: fit-content;
+}
+.fact-value {
+  font-size: 1.05rem;
+  color: var(--color-ink);
 }
 
 .route-map-pending {
