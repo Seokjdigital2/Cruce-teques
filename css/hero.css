@@ -12,12 +12,17 @@
   padding: var(--space-2) var(--space-4);
 }
 .site-header .logotype {
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  font-size: 1.4rem;
-  color: #fff;
-  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
+}
+.site-header .logotype img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+@media (max-width: 720px) {
+  .site-header .logotype img { height: 32px; }
 }
 .site-header nav {
   display: flex;
