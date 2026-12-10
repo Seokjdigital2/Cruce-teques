@@ -270,6 +270,13 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
   font-family: var(--font-body);
 }
 
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-2) var(--space-4);
+}
+.faq-grid .accordion-item { align-self: start; }
+
 .section {
   padding: var(--space-5) var(--space-4);
   position: relative;
@@ -433,6 +440,30 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
 .feature-card--coral .stat { color: var(--color-cta); }
 .feature-card--coral .feature-icon { background: color-mix(in srgb, var(--color-cta) 15%, white); }
 
+.feature-row--2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 760px) {
+  .feature-row--2 { grid-template-columns: 1fr; }
+}
+
+/* ---- Galería (franja de fotos con scroll) ---- */
+.gallery-strip {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-1);
+  margin-top: var(--space-3);
+}
+.gallery-strip img {
+  width: 260px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  flex: none;
+  scroll-snap-align: start;
+  box-shadow: var(--shadow-card);
+}
+
 /* ---- Convocatoria: pestañas horizontales ---- */
 .tabs-bar {
   display: flex;
@@ -538,34 +569,45 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
 }
 
 /* ---- Línea de tiempo (El día del evento) ---- */
-.timeline {
+.timeline-grid {
   display: grid;
-  gap: var(--space-2);
-  max-width: 70ch;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
 }
-.timeline-item {
-  display: grid;
-  grid-template-columns: 13em 1fr;
-  gap: var(--space-2);
-  align-items: baseline;
-  padding: var(--space-2) 0;
-  border-bottom: 1px solid var(--color-border);
+@media (max-width: 760px) {
+  .timeline-grid { grid-template-columns: 1fr; }
 }
-.timeline-item:last-child { border-bottom: none; }
-.timeline-time {
+.timeline-card {
   display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-card);
+}
+.timeline-icon {
+  flex: none;
+  display: inline-flex;
   align-items: center;
-  gap: 0.4em;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-blue-deep) 15%, white);
+  color: var(--color-blue-deep);
+}
+.timeline-icon .icon { width: 22px; height: 22px; stroke-width: 1.6; }
+.timeline-time {
+  display: block;
   font-family: var(--font-condensed);
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--color-primary-dark);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  margin-bottom: 0.2em;
 }
-.timeline-item p { margin: 0; }
-@media (max-width: 640px) {
-  .timeline-item { grid-template-columns: 1fr; gap: 0.3em; }
-}
+.timeline-card p { margin: 0; }
 
 /* ---- Tarjeta destacada (Inclusión) ---- */
 .highlight-card {
