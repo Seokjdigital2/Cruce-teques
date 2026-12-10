@@ -632,15 +632,9 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
 /* ---- Mini línea de tiempo de la historia ---- */
 .history-row {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: var(--space-2);
   margin-top: var(--space-3);
-}
-@media (max-width: 960px) {
-  .history-row { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 560px) {
-  .history-row { grid-template-columns: 1fr; }
 }
 .history-card {
   background: var(--color-surface);
