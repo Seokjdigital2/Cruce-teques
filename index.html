@@ -461,14 +461,28 @@
     });
     const dots = Array.from(dotsWrap.children);
 
+    const FADE_MS = 1400;
+    const ZOOM_MS = 2500;
+
     function show(index) {
       slides.forEach((s, i) => {
-        s.classList.toggle('is-active', i === index);
         if (i === index) {
-          // reinicia la animación de zoom
-          s.style.animation = 'none';
+          // reinicia el zoom al tamaño original sin transición...
+          s.style.transition = 'opacity ' + FADE_MS + 'ms ease-in-out';
+          s.style.transform = 'scale(1)';
           void s.offsetWidth;
-          s.style.animation = '';
+          // ...y arranca el acercamiento mientras la foto está visible
+          s.classList.add('is-active');
+          s.style.transition = 'opacity ' + FADE_MS + 'ms ease-in-out, transform ' + ZOOM_MS + 'ms ease-out';
+          s.style.transform = 'scale(1.22)';
+        } else if (s.classList.contains('is-active')) {
+          // se desvanece conservando su zoom actual; nada de regresar al tamaño original de golpe
+          s.classList.remove('is-active');
+          clearTimeout(s._resetTimer);
+          s._resetTimer = setTimeout(() => {
+            s.style.transition = 'none';
+            s.style.transform = 'scale(1)';
+          }, FADE_MS);
         }
       });
       dots.forEach((d, i) => d.classList.toggle('is-active', i === index));
@@ -491,6 +505,7 @@
     document.getElementById('heroNext').addEventListener('click', () => { next(); restart(); });
     document.getElementById('heroPrev').addEventListener('click', () => { prev(); restart(); });
 
+    show(0);
     restart();
   })();
 
