@@ -445,6 +445,64 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
   .feature-row--2 { grid-template-columns: 1fr; }
 }
 
+/* ---- Carrusel de una foto con flechas ---- */
+.photo-carousel {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  aspect-ratio: 4 / 3;
+  background: var(--color-ink);
+  min-height: 280px;
+}
+.photo-carousel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.photo-carousel img.is-active { opacity: 1; }
+.photo-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(17, 38, 58, 0.55);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  line-height: 1;
+  z-index: 2;
+}
+.photo-carousel-arrow:hover { background: rgba(17, 38, 58, 0.8); }
+.photo-carousel-arrow--prev { left: var(--space-2); }
+.photo-carousel-arrow--next { right: var(--space-2); }
+.photo-carousel-counter {
+  position: absolute;
+  bottom: var(--space-2);
+  right: var(--space-2);
+  z-index: 2;
+  background: rgba(17, 38, 58, 0.55);
+  color: #fff;
+  font-family: var(--font-condensed);
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+  padding: 0.3em 0.8em;
+  border-radius: 999px;
+}
+@media (max-width: 760px) {
+  .photo-carousel { aspect-ratio: 1 / 1; }
+}
+
 /* ---- Galería (franja de fotos con scroll) ---- */
 .gallery-strip {
   display: flex;

@@ -553,31 +553,38 @@
     Esta categoría requiere aceptar tener una discapacidad reconocida por el Comité Paralímpico
     Mexicano. Consulta la convocatoria.
   </p>
-  <p style="font-size:1.1rem; max-width:70ch;">
-    El evento cuenta con un maestro de ceremonias y una conductora que es intérprete de Lengua de
-    Señas Mexicana, para que la información llegue a todos.
-  </p>
+  <div class="split-2col" style="margin-top: var(--space-3);">
+    <div>
+      <p style="font-size:1.1rem;">
+        El evento cuenta con un maestro de ceremonias y una conductora que es intérprete de Lengua
+        de Señas Mexicana, para que la información llegue a todos.
+      </p>
 
-  <div class="highlight-card">
-    <p>
-      Cruce Teques es un evento inclusivo al que asisten nadadores hipersensibles, y el recinto
-      donde se realiza no permite el ingreso de mascotas. Por eso te pedimos dejarlas en casa.
-      Gracias por entenderlo.
-    </p>
-  </div>
+      <div class="highlight-card">
+        <p>
+          Cruce Teques es un evento inclusivo al que asisten nadadores hipersensibles, y el recinto
+          donde se realiza no permite el ingreso de mascotas. Por eso te pedimos dejarlas en casa.
+          Gracias por entenderlo.
+        </p>
+      </div>
+    </div>
 
-  <div class="gallery-strip" style="margin-top: var(--space-4);">
-    <img src="assets/fotos/inclusion/inclusion-01.jpg" alt="Conductoras del evento animando a los nadadores junto al lago" loading="lazy">
-    <img src="assets/fotos/inclusion/inclusion-02.jpg" alt="Conductora del evento señalando hacia los nadadores" loading="lazy">
-    <img src="assets/fotos/inclusion/inclusion-03.jpg" alt="Staff ayudando a un nadador con muletas a entrar al agua" loading="lazy">
-    <img src="assets/fotos/inclusion/inclusion-04.jpg" alt="Nadadores con boyas de seguridad junto al puente de piedra" loading="lazy">
-    <img src="assets/fotos/inclusion/inclusion-05.jpg" alt="Nadadores con boyas de colores nadando en el lago" loading="lazy">
-    <img src="assets/fotos/inclusion/inclusion-06.jpg" alt="Staff acompañando a nadadores bajo el arco de piedra" loading="lazy">
-    <img src="assets/fotos/inclusion/inclusion-07.jpg" alt="Nadadores apoyándose entre sí al salir del agua en el muelle" loading="lazy">
-    <img src="assets/fotos/inclusion/inclusion-08.jpg" alt="Nadador siendo asistido al cruzar el arco de meta" loading="lazy">
-    <img src="assets/fotos/inclusion/inclusion-09.jpg" alt="Voluntaria recibiendo con una toalla a un nadador en silla de ruedas" loading="lazy">
-    <img src="assets/fotos/inclusion/inclusion-10.jpg" alt="Grupo de nadadores de Olimpiadas Especiales con sus medallas" loading="lazy">
-    <img src="assets/fotos/inclusion/inclusion-11.jpg" alt="Nadador con tabla de apoyo acompañado por un kayak de seguridad" loading="lazy">
+    <div class="photo-carousel" id="inclusionCarousel">
+      <img class="is-active" src="assets/fotos/inclusion/inclusion-01.jpg" alt="Conductoras del evento animando a los nadadores junto al lago">
+      <img src="assets/fotos/inclusion/inclusion-02.jpg" alt="Conductora del evento señalando hacia los nadadores">
+      <img src="assets/fotos/inclusion/inclusion-03.jpg" alt="Staff ayudando a un nadador con muletas a entrar al agua">
+      <img src="assets/fotos/inclusion/inclusion-04.jpg" alt="Nadadores con boyas de seguridad junto al puente de piedra">
+      <img src="assets/fotos/inclusion/inclusion-05.jpg" alt="Nadadores con boyas de colores nadando en el lago">
+      <img src="assets/fotos/inclusion/inclusion-06.jpg" alt="Staff acompañando a nadadores bajo el arco de piedra">
+      <img src="assets/fotos/inclusion/inclusion-07.jpg" alt="Nadadores apoyándose entre sí al salir del agua en el muelle">
+      <img src="assets/fotos/inclusion/inclusion-08.jpg" alt="Nadador siendo asistido al cruzar el arco de meta">
+      <img src="assets/fotos/inclusion/inclusion-09.jpg" alt="Voluntaria recibiendo con una toalla a un nadador en silla de ruedas">
+      <img src="assets/fotos/inclusion/inclusion-10.jpg" alt="Grupo de nadadores de Olimpiadas Especiales con sus medallas">
+      <img src="assets/fotos/inclusion/inclusion-11.jpg" alt="Nadador con tabla de apoyo acompañado por un kayak de seguridad">
+      <button type="button" class="photo-carousel-arrow photo-carousel-arrow--prev" aria-label="Foto anterior">‹</button>
+      <button type="button" class="photo-carousel-arrow photo-carousel-arrow--next" aria-label="Foto siguiente">›</button>
+      <span class="photo-carousel-counter"></span>
+    </div>
   </div>
 </section>
 
@@ -783,6 +790,39 @@
         panels.forEach((p) => p.classList.toggle('is-active', p.id === tab.dataset.tab));
         tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       });
+    });
+  })();
+</script>
+
+<script>
+  // ---- Carrusel de una foto con flechas (reutilizable) ----
+  (function () {
+    document.querySelectorAll('.photo-carousel').forEach((carousel) => {
+      const images = Array.from(carousel.querySelectorAll('img'));
+      const counter = carousel.querySelector('.photo-carousel-counter');
+      const prevBtn = carousel.querySelector('.photo-carousel-arrow--prev');
+      const nextBtn = carousel.querySelector('.photo-carousel-arrow--next');
+      if (!images.length) return;
+      let current = Math.max(0, images.findIndex((img) => img.classList.contains('is-active')));
+      let timer = null;
+
+      function show(index) {
+        images.forEach((img, i) => img.classList.toggle('is-active', i === index));
+        if (counter) counter.textContent = (index + 1) + ' / ' + images.length;
+        current = index;
+      }
+      function next() { show((current + 1) % images.length); }
+      function prev() { show((current - 1 + images.length) % images.length); }
+      function restart() {
+        clearInterval(timer);
+        timer = setInterval(next, 4000);
+      }
+
+      if (nextBtn) nextBtn.addEventListener('click', () => { next(); restart(); });
+      if (prevBtn) prevBtn.addEventListener('click', () => { prev(); restart(); });
+
+      show(current);
+      restart();
     });
   })();
 </script>
