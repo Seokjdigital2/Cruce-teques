@@ -4,6 +4,10 @@
 
 * { box-sizing: border-box; }
 
+.icon-brand {
+  fill: currentColor;
+  stroke: none;
+}
 .icon {
   width: 1.15em;
   height: 1.15em;
