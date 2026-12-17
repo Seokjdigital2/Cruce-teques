@@ -311,6 +311,7 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
 .section-waves--green::before  { background-image: url("../assets/waves/wave-02.svg"); }
 .section-waves--yellow::before { background-image: url("../assets/waves/wave-03.svg"); }
 .section-waves--blue::before   { background-image: url("../assets/waves/wave-01.svg"); }
+.section-waves--faint::before  { opacity: 0.12; }
 .section + .section { border-top: 1px solid var(--color-border); }
 .section-title { margin-bottom: var(--space-3); }
 
