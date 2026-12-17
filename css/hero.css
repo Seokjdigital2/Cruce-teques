@@ -82,6 +82,7 @@
   width: 100%;
   padding: 6rem var(--space-4) var(--space-5);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
 }
 
@@ -132,12 +133,32 @@
 
 .hero-bottom-row {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
   flex-wrap: wrap;
   margin-top: var(--space-3);
 }
+
+.hero-social-icons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.hero-social-icons a {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17, 38, 58, 0.55);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+}
+.hero-social-icons a:hover { background: rgba(17, 38, 58, 0.75); }
+.hero-social-icons .icon { width: 20px; height: 20px; }
 
 .hero-countdown {
   background: rgba(17, 38, 58, 0.55);
