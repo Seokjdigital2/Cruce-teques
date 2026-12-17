@@ -98,8 +98,23 @@
 
 .hero-content h1 {
   color: #fff;
-  font-size: clamp(3rem, 9vw, 6.5rem);
   max-width: 16ch;
+  margin: 0;
+  display: block;
+}
+.hero-kicker {
+  display: block;
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: clamp(1rem, 2.2vw, 1.4rem);
+  font-weight: 400;
+  color: var(--color-yellow);
+}
+.hero-title {
+  display: block;
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  line-height: 1;
 }
 
 .hero-location {
