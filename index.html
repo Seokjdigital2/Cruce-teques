@@ -1117,5 +1117,112 @@
   })();
 </script>
 
+<script src="assets/vendor/gsap/gsap.min.js"></script>
+<script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis/lenis.min.js"></script>
+<script>
+  // ---- Scroll suave (Lenis) + animaciones de entrada al hacer scroll (GSAP ScrollTrigger) ----
+  (function () {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasGsap = window.gsap && window.ScrollTrigger;
+    let lenis = null;
+
+    // Scroll suave: se omite si el usuario prefiere menos movimiento,
+    // o si la librería no cargó (el sitio sigue funcionando con scroll normal).
+    if (window.Lenis && !prefersReducedMotion) {
+      lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+      if (hasGsap) {
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
+      }
+    }
+
+    // Los enlaces internos (#convocatoria, #historia, etc.) deben pasar por
+    // Lenis; si no, Lenis "pelea" con el salto nativo del navegador y el
+    // scroll termina en un lugar distinto al esperado.
+    if (lenis) {
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        const id = link.getAttribute('href').slice(1);
+        if (!id) return;
+        const target = document.getElementById(id);
+        if (!target) return;
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          lenis.scrollTo(target);
+        });
+      });
+    }
+
+    if (!hasGsap || prefersReducedMotion) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    function revealChildren(containerSelector, childSelector, vars) {
+      document.querySelectorAll(containerSelector).forEach((container) => {
+        const children = container.querySelectorAll(childSelector);
+        if (!children.length) return;
+        gsap.from(children, Object.assign({
+          opacity: 0,
+          y: 32,
+          duration: 0.7,
+          ease: 'power2.out',
+          stagger: 0.12,
+          scrollTrigger: { trigger: container, start: 'top 85%' },
+        }, vars || {}));
+      });
+    }
+
+    // Encabezados de sección (eyebrow + título) y su párrafo introductorio.
+    document.querySelectorAll('.section').forEach((section) => {
+      const heading = section.querySelectorAll(':scope > .eyebrow, :scope > .section-title');
+      if (heading.length) {
+        gsap.from(heading, {
+          opacity: 0,
+          y: 26,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: heading[0], start: 'top 88%' },
+        });
+      }
+      const introP = section.querySelector(':scope > p');
+      if (introP) {
+        gsap.from(introP, {
+          opacity: 0,
+          y: 20,
+          duration: 0.6,
+          delay: 0.1,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: introP, start: 'top 90%' },
+        });
+      }
+    });
+
+    // Tarjetas y grupos que aparecen en cascada.
+    revealChildren('.split-2col', '.card');
+    revealChildren('.feature-row', '.feature-card');
+    revealChildren('.history-row', '.history-card');
+    revealChildren('.faq-grid', '.accordion-item');
+    revealChildren('#dia-evento .timeline-vertical', '.timeline-row', { y: 24, stagger: 0.1 });
+
+    // Bloques de imágenes: aparecen con un leve desvanecimiento.
+    gsap.utils.toArray('.gallery-strip, .photo-carousel, .goggles-text').forEach((el) => {
+      gsap.from(el, {
+        opacity: 0,
+        y: 24,
+        duration: 0.8,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 90%' },
+      });
+    });
+
+    ScrollTrigger.refresh();
+  })();
+</script>
+
 </body>
 </html>
