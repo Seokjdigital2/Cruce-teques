@@ -907,18 +907,10 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
   width: auto;
   display: block;
 }
-.promo-banner-tag {
-  font-family: var(--font-condensed);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.7rem;
-  color: #fff;
-  border: 1px solid rgba(255,255,255,0.7);
-  border-radius: 999px;
-  padding: 0.2em 0.8em;
-}
 .promo-banner-message {
   display: flex;
+  align-items: center;
+  gap: 0.5em;
   flex: 1;
   min-width: 0;
   justify-content: center;
@@ -930,6 +922,14 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
   font-size: clamp(1.3rem, 3.2vw, 1.9rem);
   letter-spacing: 0.02em;
 }
+.promo-banner-arrow {
+  width: 1.3em;
+  height: 1.3em;
+  stroke-width: 2.4;
+  color: #fff;
+  transition: transform 0.25s ease;
+}
+.promo-banner:hover .promo-banner-arrow { transform: translateX(6px); }
 .promo-banner:hover .promo-banner-inner { filter: brightness(1.1); }
 
 /* ---- Variante dentro del hero: colores vivos para que resalte sobre la foto ---- */
