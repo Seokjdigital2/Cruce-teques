@@ -940,6 +940,7 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  margin: var(--space-2) 0;
 }
 .promo-banner--inline .promo-banner-inner {
   background: linear-gradient(90deg, var(--color-yellow-deep) 0%, var(--color-cta) 100%);
