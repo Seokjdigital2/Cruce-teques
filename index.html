@@ -584,10 +584,7 @@
       <p>Gorra, goggles y boya de seguridad: lo esencial para meterte al agua con confianza. Revisa tu kit antes del 14 de agosto.</p>
     </div>
     <div class="goggles-stage">
-      <picture>
-        <source srcset="assets/goggles/goggles.webp" type="image/webp">
-        <img id="gogglesImg" class="goggles-img" src="assets/goggles/goggles.jpg" alt="Goggles de natación" width="1428" height="844">
-      </picture>
+      <canvas id="gogglesCanvas" class="goggles-canvas" role="img" aria-label="Goggles de natación de competición en perspectiva de tres cuartos"></canvas>
     </div>
   </div>
 </section>
@@ -908,15 +905,99 @@
   })();
 </script>
 
-<script>
-  // ---- Goggles: giro 3D anclado al scroll (como la sección sticky de un casco) ----
-  (function () {
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+</script>
+<script type="module">
+  // ---- Goggles: modelo 3D real, anclado y girando con el scroll ----
+  import * as THREE from 'three';
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+  (async function () {
     const section = document.getElementById('equipo');
-    const img = document.getElementById('gogglesImg');
-    if (!section || !img) return;
+    const canvas = document.getElementById('gogglesCanvas');
+    if (!section || !canvas) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+
+    const stage = canvas.parentElement;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    scene.background = null;
+
+    // Iluminación HDRI de estudio (entorno procedural, sin archivo externo).
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+    camera.position.set(0, 0, 6);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+    keyLight.position.set(3, 4, 5);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xffffff, 0.5);
+    fillLight.position.set(-4, -1, 2);
+    scene.add(fillLight);
+
+    const rig = new THREE.Group();
+    scene.add(rig);
+
+    const baseRotationY = -0.55; // perspectiva de tres cuartos al inicio
+    rig.rotation.y = baseRotationY;
+
+    let model = null;
+
+    function frameModel(object) {
+      const box = new THREE.Box3().setFromObject(object);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+      object.position.sub(center);
+      const maxDim = Math.max(size.x, size.y, size.z) || 1;
+      const scale = 3.6 / maxDim;
+      object.scale.setScalar(scale);
+    }
+
+    try {
+      const loader = new GLTFLoader();
+      const gltf = await loader.loadAsync('assets/goggles/goggles-competicion.glb');
+      model = gltf.scene;
+      model.traverse((node) => {
+        if (node.isMesh && node.material) {
+          node.material.envMapIntensity = 1.2;
+        }
+      });
+      frameModel(model);
+      rig.add(model);
+    } catch (err) {
+      console.error('No se pudo cargar el modelo 3D de los goggles:', err);
+      return;
+    }
+
+    function resize() {
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
 
     let ticking = false;
 
@@ -925,13 +1006,18 @@
       const rect = section.getBoundingClientRect();
       const vh = window.innerHeight;
       const scrollable = rect.height - vh;
-      if (scrollable <= 0) return;
-      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
-      const maxAngle = 32;
-      const rotateY = -maxAngle + progress * (maxAngle * 2);
-      const rotateX = Math.sin(progress * Math.PI) * -6;
-      const translateY = Math.sin(progress * Math.PI) * -18;
-      img.style.transform = `perspective(1400px) rotateY(${rotateY}deg) rotateX(${rotateX}deg) translateY(${translateY}px)`;
+      const progress = scrollable > 0
+        ? Math.min(1, Math.max(0, -rect.top / scrollable))
+        : 0;
+
+      if (!prefersReducedMotion) {
+        const sweep = Math.PI * 1.1; // giro suave y reversible, sin dar vueltas completas
+        rig.rotation.y = baseRotationY + progress * sweep;
+        rig.rotation.x = Math.sin(progress * Math.PI) * -0.12;
+        rig.position.y = Math.sin(progress * Math.PI) * 0.18;
+      }
+
+      renderer.render(scene, camera);
     }
 
     function onScroll() {
@@ -942,7 +1028,6 @@
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
     update();
   })();
 </script>

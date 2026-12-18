@@ -862,18 +862,15 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
 }
 .goggles-text p { margin: 0 auto; color: var(--color-ink-soft); }
 .goggles-stage {
-  perspective: 1400px;
   width: min(560px, 80vw);
+  height: min(400px, 50vh);
 }
-.goggles-img {
+.goggles-canvas {
   display: block;
   width: 100%;
-  height: auto;
-  will-change: transform;
-  filter: drop-shadow(0 30px 40px rgba(17, 38, 58, 0.18));
-  transform: perspective(1400px) rotateY(0deg) rotateX(0deg);
+  height: 100%;
 }
 @media (max-width: 760px) {
   .goggles-section { height: 180vh; }
-  .goggles-stage { width: min(320px, 85vw); }
+  .goggles-stage { width: min(340px, 85vw); height: min(300px, 40vh); }
 }
