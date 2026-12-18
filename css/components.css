@@ -919,29 +919,18 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
 }
 .promo-banner-message {
   display: flex;
-  flex-direction: column;
-  gap: 0.1em;
   flex: 1;
   min-width: 0;
+  justify-content: center;
 }
 .promo-banner-message strong {
   font-family: var(--font-display);
   text-transform: uppercase;
-  color: var(--color-ink);
-  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: #fff;
+  font-size: clamp(1.3rem, 3.2vw, 1.9rem);
   letter-spacing: 0.02em;
 }
-.promo-banner-message span {
-  color: rgba(17, 38, 58, 0.75);
-  font-size: 0.85rem;
-}
-.promo-banner-cta {
-  flex-shrink: 0;
-  pointer-events: none;
-  background: var(--color-ink);
-  color: #fff;
-}
-.promo-banner:hover .promo-banner-cta { filter: brightness(1.15); }
+.promo-banner:hover .promo-banner-inner { filter: brightness(1.1); }
 
 /* ---- Variante dentro del hero: colores vivos para que resalte sobre la foto ---- */
 .promo-banner--inline {
@@ -952,12 +941,9 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
 }
 .promo-banner--inline .promo-banner-inner {
   background: linear-gradient(90deg, var(--color-yellow-deep) 0%, var(--color-cta) 100%);
-  padding: 0.5em var(--space-3);
+  padding: 0.65em var(--space-3);
 }
 
 @media (max-width: 640px) {
   .promo-banner-inner { flex-wrap: wrap; justify-content: center; text-align: center; }
-  .promo-banner-message { flex: 1 1 100%; align-items: center; order: 3; }
-  .promo-banner-brand { order: 1; }
-  .promo-banner-cta { order: 2; }
 }
