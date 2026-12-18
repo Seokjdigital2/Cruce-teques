@@ -874,3 +874,73 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
   .goggles-section { height: 180vh; }
   .goggles-stage { width: min(340px, 85vw); height: min(300px, 40vh); }
 }
+
+/* ---- Banner de inscripción (estilo franja publicitaria) ---- */
+.promo-banner {
+  display: block;
+  background: var(--color-ink);
+  text-decoration: none;
+  position: relative;
+  z-index: 5;
+}
+.promo-banner-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border-top: 3px solid var(--color-cta);
+  border-bottom: 3px solid var(--color-cta);
+}
+.promo-banner-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+.promo-banner-brand img {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+.promo-banner-tag {
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  color: var(--color-cta);
+  border: 1px solid var(--color-cta);
+  border-radius: 999px;
+  padding: 0.2em 0.8em;
+}
+.promo-banner-message {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  flex: 1;
+  min-width: 0;
+}
+.promo-banner-message strong {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  color: #fff;
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  letter-spacing: 0.02em;
+}
+.promo-banner-message span {
+  color: rgba(255,255,255,0.72);
+  font-size: 0.9rem;
+}
+.promo-banner-cta {
+  flex-shrink: 0;
+  pointer-events: none;
+}
+.promo-banner:hover .promo-banner-cta { filter: brightness(1.08); }
+
+@media (max-width: 640px) {
+  .promo-banner-inner { flex-wrap: wrap; justify-content: center; text-align: center; padding: var(--space-2) var(--space-3); }
+  .promo-banner-message { flex: 1 1 100%; align-items: center; order: 3; }
+  .promo-banner-brand { order: 1; }
+  .promo-banner-cta { order: 2; }
+}
