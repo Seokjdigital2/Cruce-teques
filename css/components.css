@@ -522,6 +522,14 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
 }
 
 /* ---- Galería (franja de fotos con scroll) ---- */
+.gallery-year-label {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 1.1rem;
+  color: var(--color-ink-soft);
+}
 .gallery-strip {
   display: flex;
   gap: var(--space-2);
