@@ -905,19 +905,12 @@
   })();
 </script>
 
-<script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-    }
-  }
-</script>
 <script type="module">
   // ---- Goggles: modelo 3D real, anclado y girando con el scroll ----
-  import * as THREE from 'three';
-  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+  // Three.js alojado localmente (sin import map) para compatibilidad con Safari/iOS antiguos.
+  import * as THREE from './assets/vendor/three/build/three.module.js';
+  import { GLTFLoader } from './assets/vendor/three/examples/jsm/loaders/GLTFLoader.js';
+  import { RoomEnvironment } from './assets/vendor/three/examples/jsm/environments/RoomEnvironment.js';
 
   (async function () {
     const section = document.getElementById('equipo');
