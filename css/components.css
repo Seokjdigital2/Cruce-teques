@@ -837,3 +837,43 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
 }
 .footer-social a { color: rgba(255,255,255,0.8); }
 .footer-social a:hover { color: #fff; }
+
+/* ---- Goggles: sección de giro 3D al hacer scroll ---- */
+.goggles-section {
+  position: relative;
+  height: 220vh;
+  background: #fff;
+}
+.goggles-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  text-align: center;
+  padding: var(--space-4);
+}
+.goggles-text {
+  max-width: 50ch;
+}
+.goggles-text p { margin: 0 auto; color: var(--color-ink-soft); }
+.goggles-stage {
+  perspective: 1400px;
+  width: min(560px, 80vw);
+}
+.goggles-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  will-change: transform;
+  filter: drop-shadow(0 30px 40px rgba(17, 38, 58, 0.18));
+  transform: perspective(1400px) rotateY(0deg) rotateX(0deg);
+}
+@media (max-width: 760px) {
+  .goggles-section { height: 180vh; }
+  .goggles-stage { width: min(320px, 85vw); }
+}
