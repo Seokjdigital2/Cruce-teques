@@ -80,21 +80,13 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 6rem var(--space-4) var(--space-5);
+  padding: 5rem var(--space-4) var(--space-4);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-2);
+  gap: 0.75rem;
 }
 
 .hero-content .badge { align-self: start; }
-
-.hero-date {
-  font-family: var(--font-condensed);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 1rem;
-  color: var(--color-yellow);
-}
 
 .hero-content h1 {
   color: #fff;
@@ -117,14 +109,23 @@
   line-height: 1;
 }
 
-.hero-location {
+.hero-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5em;
+  gap: var(--space-2);
+  margin: 0.3em 0 0;
   font-family: var(--font-condensed);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-size: 1.05rem;
+  color: #fff;
+}
+.hero-meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  white-space: nowrap;
 }
 
 .hero-facts {
