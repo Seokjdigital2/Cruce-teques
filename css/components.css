@@ -470,6 +470,9 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
   background: var(--color-ink);
   min-height: 280px;
 }
+.photo-carousel picture {
+  display: contents;
+}
 .photo-carousel img {
   position: absolute;
   inset: 0;
@@ -527,14 +530,23 @@ p { margin: 0 0 var(--space-2); max-width: 60ch; }
   padding-bottom: var(--space-1);
   margin-top: var(--space-3);
 }
+.gallery-strip picture,
 .gallery-strip img {
   width: 260px;
   height: 180px;
-  object-fit: cover;
-  border-radius: var(--radius-md);
   flex: none;
   scroll-snap-align: start;
+}
+.gallery-strip picture {
+  display: block;
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.gallery-strip img {
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 /* ---- Convocatoria: pestañas horizontales ---- */
